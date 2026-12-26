@@ -163,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
                     req.addOption("--merge-output-format", "mp4");
                 }
 
-                YoutubeDL.getInstance().execute(req, (progress, etaInSeconds, line) ->
+                YoutubeDL.getInstance().execute(req, null, (progress, etaInSeconds, line) ->
                         runOnUiThread(() -> {
                             int p = Math.max(0, Math.min(100, (int) progress));
                             progressBar.setProgress(p);
