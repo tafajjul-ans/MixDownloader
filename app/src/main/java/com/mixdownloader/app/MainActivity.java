@@ -163,13 +163,14 @@ public class MainActivity extends AppCompatActivity {
                     req.addOption("--merge-output-format", "mp4");
                 }
 
-                YoutubeDL.getInstance().execute(req, null, (progress, etaInSeconds, line) ->
+                YoutubeDL.getInstance().execute(req, null, (progress, etaInSeconds, line) -> {
+                        int p = Math.max(0, Math.min(100, progress != null ? progress.intValue() : 0));
                         runOnUiThread(() -> {
-                            int p = Math.max(0, Math.min(100, (int) progress));
                             progressBar.setProgress(p);
                             tvStatus.setText("Downloading: " + p + "%  (ETA " + etaInSeconds + "s)");
-                        })
-                );
+                        });
+                        return kotlin.Unit.INSTANCE;
+                });
 
                 MediaScannerConnection.scanFile(this, new String[]{outDir.getAbsolutePath()}, null, null);
                 runOnUiThread(() -> {
